@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilihan Hewan</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    background: #87CEEB;
+}
+
+/* Tanah */
+.ground {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background: #2e8b57;
+}
+
+/* Tombol */
+button {
+    margin: 8px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Hewan */
+.animal {
+    position: absolute;
+    bottom: 170px;
+    font-size: 70px;
+    animation: move 4s infinite alternate ease-in-out;
+}
+
+@keyframes move {
+    from { left: 5%; }
+    to { left: 80%; }
+}
+
+/* Meteor */
+.meteor {
+    position: absolute;
+    top: -50px;
+    font-size: 25px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) translateX(-100px);
+        opacity: 0;
+    }
+}
+
+/* Watermark */
+.watermark {
+    position: fixed;
+    bottom: 5px;
+    right: 10px;
+    font-size: 10px;
+    opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Pilih Hewan Favoritmu 🐾</h2>
+
+<div>
+    <button onclick="showAnimal('🦖')">T Rex</button>
+    <button onclick="showAnimal('🦕')">Brachiosaurus</button>
+    <button onclick="showAnimal('🦁')">Singa</button>
+    <button onclick="showAnimal('🐯')">Harimau</button>
+    <button onclick="showAnimal('🐍')">Ular</button>
+</div>
+
+<div id="animalContainer"></div>
+<div id="meteorContainer"></div>
+
+<div class="ground"></div>
+<div class="watermark">reetji5</div>
+
+<script>
+let meteorInterval;
+
+function showAnimal(emoji) {
+    const container = document.getElementById("animalContainer");
+    container.innerHTML = `<div class="animal">${emoji}</div>`;
+    startMeteorRain();
+}
+
+function startMeteorRain() {
+    const meteorContainer = document.getElementById("meteorContainer");
+
+    if (meteorInterval) return;
+
+    meteorInterval = setInterval(() => {
+        const meteor = document.createElement("div");
+        meteor.classList.add("meteor");
+        meteor.innerHTML = "☄️";
+        meteor.style.left = Math.random() * 100 + "vw";
+        meteor.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        meteorContainer.appendChild(meteor);
+
+        setTimeout(() => {
+            meteor.remove();
+        }, 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
+
